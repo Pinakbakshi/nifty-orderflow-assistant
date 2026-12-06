@@ -3,7 +3,38 @@
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;600;700&family=Manrope:wght@400;600;700;800&display=swap');
 :root{--bg:#0b1118;--p:#111c26;--line:#263744;--muted:#8293a2;--t:#e8eff4;--g:#51d6a1;--a:#f1bd69;--c:#75c9df}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#173747,transparent 42%),var(--bg);color:var(--t);font-family:'DM Sans',sans-serif}.shell{max-width:1360px;margin:auto;padding:0 36px}.top{height:74px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.brand{font:700 13px Manrope;letter-spacing:1.5px}.brand b{color:var(--g)}.brand small{display:block;color:var(--muted);font:9px 'DM Mono';margin-top:4px}.status,.tag{font:10px 'DM Mono';border:1px solid var(--line);padding:8px 10px;color:var(--muted)}.status i{display:inline-block;width:6px;height:6px;background:var(--a);border-radius:50%;margin-right:7px}.hero{padding:48px 0 34px}label,.eyebrow{font:10px 'DM Mono';letter-spacing:1.5px;color:var(--c)}h1{font:800 clamp(38px,5vw,62px)/1.05 Manrope;letter-spacing:-2px;margin:14px 0}h1 em{color:var(--g);font-style:normal}.hero p,.muted{color:var(--muted);font-size:13px;line-height:1.7;max-width:720px}.toolbar{display:flex;justify-content:space-between;align-items:center;padding:16px 0;border-top:1px solid var(--line);gap:12px;flex-wrap:wrap}.tabs{display:flex;gap:5px}.tabs button,button{cursor:pointer}.tabs button,.btn{padding:10px 14px;background:transparent;color:var(--muted);border:1px solid var(--line);font:11px 'DM Mono'}.tabs .active{color:var(--g);border-color:#31544e;background:#12241f}.btn.primary{background:var(--g);color:#08130f;border-color:var(--g)}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 14px}.metric,.panel{background:linear-gradient(145deg,#14212c,#101923);border:1px solid var(--line);padding:20px}.metric strong{display:block;font:700 27px Manrope;margin:12px 0 4px}.metric small{color:var(--muted);font-size:11px}.grid{display:grid;grid-template-columns:1.35fr 1fr;gap:14px}.lower{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}.head{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.head h2,.panel h2{font:600 18px Manrope;margin:6px 0 0}.chart{height:230px;background:#0d1922;border:1px solid var(--line);width:100%}.chart path.grid{stroke:#293a46;stroke-dasharray:4 5;fill:none}.chart path.line{stroke:var(--g);stroke-width:3;fill:none}.verdict{padding:17px;background:#0c1720;border:1px solid var(--line);margin-bottom:16px}.verdict strong{font:700 17px Manrope}.verdict p{color:var(--muted);font-size:11px;line-height:1.6}.signals div,.level,.oi{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);font:11px 'DM Mono'}.signals span{color:var(--muted)}.meter{height:4px;background:var(--line);margin:10px 0 18px}.meter i{display:block;height:4px;background:var(--g);width:0}.plan{margin-top:14px}.plans{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.plans div{padding:14px;background:#0c1720;border:1px solid var(--line)}.plans b{display:block;font:600 13px Manrope;margin-top:9px;line-height:1.5}.connect{margin-top:14px;display:flex;justify-content:space-between;align-items:center;gap:20px}.empty{color:var(--muted);font-size:12px;padding:18px 0}footer{display:flex;justify-content:space-between;padding:25px 0;color:#647582;font:9px 'DM Mono';letter-spacing:1px}dialog{background:#111c26;color:var(--t);border:1px solid #3a5260;width:min(500px,94vw);padding:24px}dialog::backdrop{background:#000b;backdrop-filter:blur(4px)}input{width:100%;padding:12px;margin:7px 0 15px;background:#09121a;color:white;border:1px solid var(--line)}.note{font-size:11px;line-height:1.6;color:#e0c38e;background:#251f16;padding:12px;border-left:2px solid var(--a)}@media(max-width:800px){.shell{padding:0 16px}.grid,.lower{grid-template-columns:1fr}.metrics{grid-template-columns:1fr 1fr}.plans{grid-template-columns:1fr 1fr}.connect,footer{align-items:flex-start;flex-direction:column}}
-</style></head><body><div class="shell"><header class="top"><div class="brand">NIFTY <b>ORDER FLOW</b><small>GROWW EDITION · MARKET INTELLIGENCE TERMINAL</small></div><div class="status"><i></i><span id="status">DISCONNECTED</span></div></header>
+
+/* App authentication gate */
+.auth-gate{min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 70% 0%,#173747,transparent 45%),var(--bg)}
+.auth-card{width:min(460px,100%);padding:28px;background:linear-gradient(145deg,#14212c,#101923);border:1px solid var(--line)}
+.auth-card h1{font-size:30px;letter-spacing:-1px;margin:12px 0}
+.auth-card p{color:var(--muted);font-size:13px;line-height:1.7}
+.auth-card button{width:100%}
+.auth-message{min-height:22px;color:var(--a);font-size:12px;line-height:1.5}
+.account-actions{display:flex;align-items:center;gap:8px}
+.account-email{font:10px 'DM Mono';color:var(--muted)}
+#adminPanel{margin-top:16px}
+.admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.admin-user{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);font-size:12px}
+.admin-user small{display:block;color:var(--muted);margin-top:4px}
+.admin-user button{padding:6px 8px;margin:2px;font-size:10px}
+.usage-line{font:12px 'DM Mono';color:var(--g);margin:12px 0}
+@media(max-width:700px){.admin-grid{grid-template-columns:1fr}.account-email{display:none}}
+</style></head><body>
+<section class="auth-gate" id="authGate">
+  <div class="auth-card">
+    <div class="brand">NIFTY <b>ORDER FLOW</b><small>PRIVATE ACCESS · MARKET INTELLIGENCE TERMINAL</small></div>
+    <h1>Sign in to your workspace.</h1>
+    <p>Access is invitation-only. Enter the email address that received your invitation. We will send you a secure sign-in link.</p>
+    <form id="appLoginForm">
+      <label for="appEmail">EMAIL ADDRESS</label>
+      <input id="appEmail" type="email" autocomplete="email" placeholder="you@example.com" required>
+      <button class="btn primary" type="submit">Send secure sign-in link</button>
+    </form>
+    <p class="auth-message" id="authMessage" aria-live="polite"></p>
+  </div>
+</section>
+<div class="shell" id="appShell" style="display:none"><header class="top"><div class="brand">NIFTY <b>ORDER FLOW</b><small>GROWW EDITION · MARKET INTELLIGENCE TERMINAL</small></div><div class="account-actions"><span class="account-email" id="accountEmail"></span><button class="btn" id="signOut" type="button">Sign out</button><div class="status"><i></i><span id="status">DISCONNECTED</span></div></div></header>
 <section class="hero"><div class="eyebrow">READ-ONLY MARKET ANALYTICS</div><h1>See the pressure<br><em>behind the price.</em></h1><p>Order-flow context, options positioning and structured trade plans for NIFTY, BANKNIFTY and FINNIFTY. Connect your own trusted market-data bridge to populate the workspace.</p></section>
 <div class="toolbar"><div class="tabs"><button class="active" data-s="NIFTY">NIFTY</button><button data-s="BANKNIFTY">BANKNIFTY</button><button data-s="FINNIFTY">FINNIFTY</button></div><div><span class="muted" id="updated">NO LIVE FEED</span> <button class="btn" id="refresh">↻ Refresh</button> <button class="btn primary" id="configure">Connect data</button></div></div>
 <section class="metrics"><article class="metric"><label>SPOT PRICE</label><strong id="spot">—</strong><small id="change">Waiting for feed</small></article><article class="metric"><label>NEAR FUTURE</label><strong id="future">—</strong><small id="premium">Premium —</small></article><article class="metric"><label>INDIA VIX</label><strong id="vix">—</strong><small>Volatility context</small></article><article class="metric"><label>ATM STRADDLE</label><strong id="straddle">—</strong><small id="strend">Trend —</small></article></section>
@@ -11,8 +42,110 @@
 <article class="panel"><div class="head"><div><div class="eyebrow">DECISION ENGINE</div><h2>Level assessment</h2></div><span class="tag">RULE-BASED</span></div><div class="verdict"><strong id="verdict">Awaiting market data</strong><p id="summary">Connect a compatible local service to calculate an evidence-based assessment.</p></div><div class="muted">Signal alignment <b id="score">—</b></div><div class="meter"><i id="bar"></i></div><div class="signals" id="signals"><div><span>Futures delta</span><b>—</b></div><div><span>Absorption / order book</span><b>—</b></div><div><span>Options OI positioning</span><b>—</b></div><div><span>Price action</span><b>—</b></div><div><span>Market breadth</span><b>—</b></div></div><p class="muted">Conflicting or incomplete evidence should resolve to SKIP. No orders are placed.</p></article></section>
 <section class="lower"><article class="panel"><div class="head"><div><div class="eyebrow">AUTOMATED LEVEL MAP</div><h2>Support & resistance</h2></div><span class="tag">RANKED</span></div><div id="levels" class="empty">No live levels yet.</div></article><article class="panel"><div class="head"><div><div class="eyebrow">OPTIONS INTELLIGENCE</div><h2>Open interest build-up</h2></div><span class="tag">OPTION CHAIN</span></div><div id="oi" class="empty">Option-chain data will appear when connected.</div></article></section>
 <section class="panel plan"><div class="head"><div><div class="eyebrow">TRADE PLANNING</div><h2>Entry & exit framework</h2></div><span class="tag">NO AUTO-EXECUTION</span></div><div class="plans"><div><label>BIAS</label><b id="bias">—</b></div><div><label>ENTRY TRIGGER</label><b id="entry">—</b></div><div><label>INVALIDATION</label><b id="stop">—</b></div><div><label>EXIT LOGIC</label><b id="exit">—</b></div></div><p class="muted">Only populate a plan when required market evidence exists. This is decision support, not a trade instruction.</p></section>
-<section class="panel connect"><div><div class="eyebrow">YOUR DATA. YOUR CONTROL.</div><h2>Connect your own Groww-compatible bridge</h2><p class="muted">Step 1: on your Windows PC, download this repository and run <b>bridge\\start_bridge.bat</b>. Step 2: click Connect data and enter your Groww TOTP token and secret. The local bridge validates them and stores them on your PC only. Keep the bridge window open.</p></div><button class="btn primary" id="configure2">Configure connection</button></section><footer><span>NIFTY ORDER FLOW ASSISTANT</span><span>READ-ONLY · NO ORDER PLACEMENT · NOT FINANCIAL ADVICE</span></footer></div>
+<section class="panel connect"><div><div class="eyebrow">YOUR DATA. YOUR CONTROL.</div><h2>Connect your own Groww-compatible bridge</h2><p class="muted">Step 1: on your Windows PC, download this repository and run <b>bridge\\start_bridge.bat</b>. Step 2: click Connect data and enter your Groww TOTP token and secret. The local bridge validates them and stores them on your PC only. Keep the bridge window open.</p></div><button class="btn primary" id="configure2">Configure connection</button></section><section class="panel" id="adminPanel" style="display:none">
+<div class="head"><div><div class="eyebrow">ACCESS CONTROL</div><h2>Administrator console</h2></div><span class="tag">ADMIN ONLY</span></div>
+<div class="admin-grid">
+  <div><label for="inviteEmail">INVITE USER BY EMAIL</label><input id="inviteEmail" type="email" placeholder="colleague@example.com"><button class="btn primary" id="inviteButton" type="button">Send invitation</button><p class="muted" id="inviteMessage"></p></div>
+  <div><label>ACCOUNT CAPACITY</label><div class="usage-line" id="accountUsage">Loading usage…</div><p class="muted">Maximum 100 accounts, including the administrator. Invitations beyond the limit are waitlisted.</p></div>
+</div>
+<div class="head" style="margin-top:20px"><h2>Users & invitations</h2><button class="btn" id="reloadAdmin" type="button">Refresh list</button></div>
+<div id="adminUsers" class="empty">Loading users…</div>
+</section>
+<footer><span>NIFTY ORDER FLOW ASSISTANT</span><span>READ-ONLY · NO ORDER PLACEMENT · NOT FINANCIAL ADVICE</span></footer></div>
 <dialog id="modal"><form id="form"><div class="head"><h2>Connect Groww market data</h2><button type="button" class="btn" id="close">×</button></div><label>LOCAL BRIDGE URL</label><input id="url" type="url" value="http://127.0.0.1:8765" required><label>GROWW TOTP TOKEN</label><input id="growwToken" type="password" autocomplete="off" placeholder="Paste the long TOTP token" required><label>GROWW TOTP SECRET</label><input id="growwSecret" type="password" autocomplete="off" placeholder="Paste the Base32 TOTP secret" required><div class="note">Enter the two values created under Groww Cloud → API Keys → Generate TOTP token. The credentials are sent only to the local bridge running on your PC. They are not sent to GitHub Pages, stored in browser storage, or displayed back. The bridge saves them in bridge/.env on your PC. Never paste them into chat or a public issue.</div><p class="muted">Before connecting, start bridge/start_bridge.bat on your Windows PC and keep its window open.</p><p><button class="btn primary" type="submit">Validate credentials & connect</button></p></form></dialog>
 <script>
 let base='',token='',symbol='NIFTY';const $=x=>document.getElementById(x);const fmt=x=>Number.isFinite(Number(x))?Number(x).toLocaleString('en-IN',{maximumFractionDigits:2}):'—';function modal(){$('modal').showModal()}$('configure').onclick=modal;$('configure2').onclick=modal;$('close').onclick=()=>$('modal').close();document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{document.querySelectorAll('[data-s]').forEach(x=>x.classList.toggle('active',x===b));symbol=b.dataset.s;refresh()});$('refresh').onclick=refresh;$('form').onsubmit=async e=>{e.preventDefault();base=$('url').value.replace(/\/$/,'');token='';$('status').textContent='VALIDATING';$('summary').textContent='Validating Groww TOTP credentials and testing NIFTY market-data access…';try{const r=await fetch(base+'/api/config/groww',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({totp_token:$('growwToken').value,totp_secret:$('growwSecret').value})});const data=await r.json();if(!r.ok)throw Error(data.detail||'Credential validation failed');$('growwToken').value='';$('growwSecret').value='';$('modal').close();$('summary').textContent='Groww authentication and NIFTY LTP sanity checks passed. This is a live quote snapshot only; order-flow signals are not yet implemented.';refresh()}catch(err){$('status').textContent='SETUP FAILED';$('summary').textContent=err.message+' — confirm the local bridge is running and check the TOTP token/secret. The credentials were not accepted.'}};function esc(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}async function get(path){let h={Accept:'application/json'};if(token)h.Authorization='Bearer '+token;let r=await fetch(base+path,{headers:h,cache:'no-store'});if(!r.ok)throw Error(path+' HTTP '+r.status);return r.json()}async function refresh(){if(!base)return;try{let [health,d]=await Promise.all([get('/api/status'),get('/api/market/overview?symbol='+symbol)]);if(health.status!=='ok')throw Error('Bridge not ready');let m=d.market||d,s=m.symbols?.[symbol]||m,a=d.analysis?.[symbol]||d.analysis||{},p=a.plan||{},sig=a.signals||{};$('spot').textContent=fmt(s.spot);$('change').textContent=s.change_pct==null?'Live quote':s.change_pct+'% today';$('future').textContent=fmt(s.future);$('premium').textContent='Premium '+fmt(s.future_premium);$('vix').textContent=fmt(m.india_vix??s.vix);$('straddle').textContent=fmt(s.atm_straddle);$('strend').textContent='Trend '+(s.straddle_trend||'—');$('verdict').textContent=a.verdict||'UNCLEAR';$('summary').textContent=a.summary||'No explanation supplied';let score=Math.max(0,Math.min(100,Number(a.alignment_score)||0));$('score').textContent=score+'%';$('bar').style.width=score+'%';let labels={futures_delta:'Futures delta',absorption:'Absorption / order book',options_oi:'Options OI positioning',price_action:'Price action',breadth:'Market breadth'};$('signals').innerHTML=Object.entries(labels).map(([k,v])=>'<div><span>'+v+'</span><b>'+esc(sig[k]??'NOT PROVIDED')+'</b></div>').join('');$('levels').innerHTML=(a.levels||[]).map(x=>'<div class="level"><span>'+esc(x.type||'LEVEL')+'</span><b>'+fmt(x.price)+'</b><span>Rank '+esc(x.rank||'—')+'</span></div>').join('')||'No levels supplied';$('oi').innerHTML=(a.oi||[]).map(x=>'<div class="oi"><span>'+fmt(x.strike)+'</span><span>Call Δ '+fmt(x.call_oi_change)+'</span><span>Put Δ '+fmt(x.put_oi_change)+'</span></div>').join('')||'No option-chain data';$('bias').textContent=p.bias||'—';$('entry').textContent=p.entry_trigger||'—';$('stop').textContent=p.invalidation||'—';$('exit').textContent=p.exit_logic||'—';$('status').textContent='CONNECTED';$('status').previousElementSibling.style.background='var(--g)';$('feed').textContent='LIVE FEED';$('updated').textContent='Updated '+new Date().toLocaleTimeString('en-IN')}catch(e){$('status').textContent='CONNECTION ERROR';$('summary').textContent=e.message+' — check bridge status, CORS and URL.';$('feed').textContent='NO LIVE FEED'}} 
-</script></body></html>
+</script>
+<script type="module">
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+const SUPABASE_URL = 'https://lglzoyxbuvybsvrqhtgi.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_ByWJbfwY0lYsnktyJHE4bg_ya2WVHGw';
+const APP_URL = 'https://pinakbakshi.github.io/nifty-orderflow-assistant/';
+const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
+  auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: 'implicit' }
+});
+const gate = document.getElementById('authGate');
+const shell = document.getElementById('appShell');
+const message = document.getElementById('authMessage');
+const adminPanel = document.getElementById('adminPanel');
+const escHtml = (v) => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function showGate(text='') {
+  gate.style.display='grid'; shell.style.display='none'; message.textContent=text;
+}
+async function loadAdmin() {
+  const target = document.getElementById('adminUsers');
+  const usage = document.getElementById('accountUsage');
+  target.textContent='Loading users…';
+  const { data, error } = await supabase.functions.invoke('admin-users');
+  if (error) { target.textContent=error.message || 'Could not load users'; return; }
+  const u = data.usage || {};
+  usage.textContent = (u.active_accounts ?? '—') + ' / ' + (u.account_limit ?? 100) + ' accounts · ' + (u.remaining_slots ?? '—') + ' slots left';
+  const profiles = data.profiles || [];
+  const invites = data.invitations || [];
+  const profileRows = profiles.map(p => {
+    const actions = p.role === 'admin' ? '<span class="tag">ADMIN</span>' :
+      (p.status === 'approved'
+        ? '<button class="btn" data-user="'+escHtml(p.user_id)+'" data-status="suspended">Suspend</button><button class="btn" data-user="'+escHtml(p.user_id)+'" data-status="revoked">Revoke</button>'
+        : '<button class="btn primary" data-user="'+escHtml(p.user_id)+'" data-status="approved">Approve</button><button class="btn" data-user="'+escHtml(p.user_id)+'" data-status="revoked">Revoke</button>');
+    return '<div class="admin-user"><div><b>'+escHtml(p.email)+'</b><small>'+escHtml(p.role)+' · '+escHtml(p.status)+'</small></div><div>'+actions+'</div></div>';
+  }).join('');
+  const inviteRows = invites.map(i => '<div class="admin-user"><div><b>'+escHtml(i.email)+'</b><small>Invitation · '+escHtml(i.status)+'</small></div></div>').join('');
+  target.innerHTML = profileRows + inviteRows || '<p class="empty">No users or invitations yet.</p>';
+  target.querySelectorAll('button[data-user]').forEach(btn => btn.addEventListener('click', async () => {
+    btn.disabled=true;
+    const { error } = await supabase.functions.invoke('admin-users', { method:'POST', body:{ user_id:btn.dataset.user, status:btn.dataset.status } });
+    if (error) alert(error.message || 'User update failed');
+    await loadAdmin();
+  }));
+}
+async function establishSession(session) {
+  if (!session?.user) { showGate(); return; }
+  const user = session.user;
+  document.getElementById('accountEmail').textContent = user.email || '';
+  const { data: profile, error } = await supabase.from('app_profiles')
+    .select('email,role,status').eq('user_id', user.id).maybeSingle();
+  if (error || !profile) {
+    showGate('Your account profile is not ready. Contact the administrator.');
+    return;
+  }
+  if (profile.status !== 'approved') {
+    showGate('Your account is '+profile.status+'. An administrator must approve access before you can use the workspace.');
+    return;
+  }
+  gate.style.display='none'; shell.style.display='block';
+  adminPanel.style.display = profile.role === 'admin' ? 'block' : 'none';
+  if (profile.role === 'admin') await loadAdmin();
+}
+document.getElementById('appLoginForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const email = document.getElementById('appEmail').value.trim().toLowerCase();
+  message.textContent='Sending sign-in link…';
+  const { error } = await supabase.auth.signInWithOtp({
+    email, options: { shouldCreateUser:false, emailRedirectTo:APP_URL }
+  });
+  message.textContent = error ? (error.message || 'Could not send sign-in link') : 'Check your inbox for a secure sign-in link. Only invited accounts can sign in.';
+});
+document.getElementById('signOut').addEventListener('click', async () => {
+  await supabase.auth.signOut();
+  showGate('You have signed out.');
+});
+document.getElementById('reloadAdmin').addEventListener('click', loadAdmin);
+document.getElementById('inviteButton').addEventListener('click', async () => {
+  const email = document.getElementById('inviteEmail').value.trim().toLowerCase();
+  const out = document.getElementById('inviteMessage');
+  if (!email) { out.textContent='Enter an email address first.'; return; }
+  out.textContent='Creating invitation…';
+  const { data, error } = await supabase.functions.invoke('invite-user', { body:{ email } });
+  if (error) { out.textContent=error.message || 'Invitation failed'; return; }
+  out.textContent = data.status === 'waitlisted' ? 'Account limit reached. This address has been waitlisted.' : 'Invitation sent to '+email+'.';
+  document.getElementById('inviteEmail').value='';
+  await loadAdmin();
+});
+supabase.auth.onAuthStateChange((_event, session) => {
+  if (session) setTimeout(() => establishSession(session), 0);
+  else showGate();
+});
+const { data: { session } } = await supabase.auth.getSession();
+if (session) await establishSession(session); else showGate();
+</script>
+</body></html>
