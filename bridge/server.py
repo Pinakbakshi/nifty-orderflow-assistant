@@ -29,6 +29,15 @@ app.add_middleware(
     allow_headers=["Content-Type", "Accept"],
 )
 
+# Chromium-based browsers may require an explicit Private Network Access opt-in
+# when a public HTTPS page talks to a loopback HTTP service.
+@app.middleware("http")
+async def allow_local_network_preflight(request, call_next):
+    response = await call_next(request)
+    if request.headers.get("origin") == "https://pinakbakshi.github.io":
+        response.headers["Access-Control-Allow-Private-Network"] = "true"
+    return response
+
 _groww: Any | None = None
 _access_token: str | None = None
 _last_auth_error: str | None = None
