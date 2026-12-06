@@ -76,7 +76,7 @@ async function loadAdmin() {
   const target = document.getElementById('adminUsers');
   const usage = document.getElementById('accountUsage');
   target.textContent='Loading users…';
-  const { data, error } = await supabase.functions.invoke('admin-users');
+  const { data, error } = await supabase.functions.invoke('admin-users', { method:'GET' });
   if (error) { target.textContent=error.message || 'Could not load users'; return; }
   const u = data.usage || {};
   usage.textContent = (u.active_accounts ?? '—') + ' / ' + (u.account_limit ?? 100) + ' accounts · ' + (u.remaining_slots ?? '—') + ' slots left';
@@ -147,5 +147,15 @@ supabase.auth.onAuthStateChange((_event, session) => {
 });
 const { data: { session } } = await supabase.auth.getSession();
 if (session) await establishSession(session); else showGate();
+setInterval(async () => {
+  const { data: { session: current } } = await supabase.auth.getSession();
+  if (!current) return;
+  const { data: currentProfile, error: profileError } = await supabase.from('app_profiles')
+    .select('status').eq('user_id', current.user.id).maybeSingle();
+  if (profileError || !currentProfile || currentProfile.status !== 'approved') {
+    await supabase.auth.signOut();
+    showGate('Your access is no longer approved. Contact the administrator.');
+  }
+}, 60000);
 </script>
 </body></html>
