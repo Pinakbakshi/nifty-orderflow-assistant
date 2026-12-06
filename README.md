@@ -106,3 +106,18 @@ A successful connection means Groww authentication and the NIFTY LTP probe passe
 ## Disclaimer
 
 Read-only market-data and decision-support foundation. No orders are placed. Quotes may be unavailable or delayed. This is not financial advice or a performance guarantee; paper-test and use independent risk controls.
+
+
+## Private app access
+
+The dashboard now uses Supabase Auth before revealing the workspace.
+
+- Sign-in is by emailed magic link; there is no public self-registration.
+- Only invited accounts can request a sign-in link.
+- Newly invited accounts remain pending until the administrator approves them.
+- The admin console supports invitations, approvals, suspension, revocation, and account-capacity visibility.
+- Groww credentials remain in the local bridge and are separate from the app account.
+
+Supabase project: `lglzoyxbuvybsvrqhtgi` (Mumbai). The browser uses only the publishable key; the service-role key is never included in this repository.
+
+**Initial setup is not complete until** public signups are disabled, the app redirect URL is allow-listed, email delivery is configured, Edge Function secrets are set, and the administrator bootstrap has been completed. See the private [backend repository](https://github.com/Pinakbakshi/nifty-orderflow-users) for operator instructions.
